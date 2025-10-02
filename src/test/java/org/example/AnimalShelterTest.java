@@ -84,7 +84,6 @@ class AnimalShelterTest {
             shelter.setAnimalId(id);
             assertEquals(id, shelter.getAnimalId());
         }
-
     }
 
     @Nested
@@ -95,6 +94,7 @@ class AnimalShelterTest {
         void testAddDogToShelter(){
             AnimalShelter shelter = new AnimalShelter();
             Dog hond = new Dog("Bars", 5, true, true);
+            // Gebruik de bestaande hulpmethode om toe te voegen en te controleren
             controleerToevoegen(shelter, hond, 1, "Bars", Dog.class);
         }
 
@@ -103,6 +103,7 @@ class AnimalShelterTest {
         void testAddCatToShelter(){
             AnimalShelter shelter = new AnimalShelter();
             Cat cat = new Cat("Katty", 2, false, true);
+            // Gebruik de bestaande hulpmethode om toe te voegen en te controleren
             controleerToevoegen(shelter, cat, 1, "Katty", Cat.class);
         }
 
@@ -111,6 +112,7 @@ class AnimalShelterTest {
         void testAddMonkeyToShelter(){
             AnimalShelter shelter = new AnimalShelter();
             Monkey monkey = new Monkey("Lally", 3, false, true);
+            // Gebruik de bestaande hulpmethode om toe te voegen en te controleren
             controleerToevoegen(shelter, monkey, 1, "Lally", Monkey.class);
         }
     }
@@ -123,14 +125,9 @@ class AnimalShelterTest {
         void testCountAnimals(){
             // Gebruik de hulpmethode om een shelter met 3 testdieren te maken
             AnimalShelter shelter = createShelterWithTestAnimals();
-
-            // Vraag het aantal dieren op
-            int aantal = shelter.countAnimals();
-
-            // Controleer of het aantal correct is
-            assertEquals(3, aantal);
+            int aantal = shelter.countAnimals(); // Vraag het aantal dieren op
+            assertEquals(3, aantal); // Controleer of het aantal correct is
         }
-
     }
 
     @Nested
@@ -269,7 +266,9 @@ class AnimalShelterTest {
         void testFindBestaandAnimal(){
              // Gebruik de hulpmethode om een shelter met 3 testdieren te maken
              AnimalShelter shelter = createShelterWithTestAnimals();
+
              Animal gevonden = shelter.findAnimal(2); // Zoek dier met diernummer 2
+
              assertNotNull("Katty", gevonden.getName()); // Controleer dat het dier gevonden is
              assertEquals("Katty", gevonden.getName()); // Controleer det de naam "Katty" is
              assertTrue(gevonden instanceof Cat); // Controleer dat het gevonden dier een instantie is van de klasse Cat
@@ -280,7 +279,9 @@ class AnimalShelterTest {
         void testFindNietBestaandAnimal(){
              // Gebruik de hulpmethode om een shelter met 3 testdieren te maken
              AnimalShelter shelter = createShelterWithTestAnimals();
+
              Animal gevonden = shelter.findAnimal(4); // Zoek een dier met diernummer 4
+
              assertNull(gevonden); // dier bestaat niet, moet null zijn
          }
 
@@ -289,7 +290,9 @@ class AnimalShelterTest {
         void testFindNaToevoegen(){
              // Gebruik de hulpmethode om een shelter met 3 testdieren te maken
              AnimalShelter shelter = createShelterWithTestAnimals();
+
              Dog dog = new Dog("Rex", 5, true, true);
+
              // Gebruik de bestaande hulpmethode om toe te voegen en te controleren
              controleerToevoegen(shelter, dog, 4, "Rex", Dog.class);
          }
@@ -303,7 +306,9 @@ class AnimalShelterTest {
         void testFindAnimalByName(){
             // Gebruik de hulpmethode om een shelter met 3 testdieren te maken
             AnimalShelter shelter = createShelterWithTestAnimals();
+
             Animal gevonden = shelter.findAnimal("Sony"); // Zoek het dier met de naam "Sony"
+
             assertNotNull(gevonden); // Controleer of het dier gevonden is
             assertEquals("Sony", gevonden.getName()); // Controleer dat de naam "Sony' is
             assertTrue(gevonden instanceof  Monkey); // Controleer dat het gevonden dier een Monkey is
@@ -313,7 +318,9 @@ class AnimalShelterTest {
         void testFindAnimalByInvalidName(){
             // Gebruik de hulpmethode om een shelter met 3 testdieren te maken
             AnimalShelter shelter = createShelterWithTestAnimals();
+
             Animal gevonden = shelter.findAnimal("Onbekend"); // Zoek het dier met de naam die niet bestaat
+
             assertNull(gevonden); // Controleer of het resultaat null is
         }
     }
